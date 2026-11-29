@@ -123,4 +123,35 @@ class BookingManagerTest {
                 new BookingRequest("CUST-001", "EVENT-001", 2, -100)
         );
     }
+
+    @Test
+    void shouldRejectBookingWhenEventIsSoldOut() {
+        // Arrange
+        BookingRequest request = new BookingRequest(
+                "CUST-002",
+                "EVENT-002",
+                2,
+                5000
+        );
+
+        when(eventRepository.isSoldOut("EVENT-002"))
+                .thenReturn(true);
+
+        // Act
+        BookingResult result = bookingManager.book(request);
+
+        // Assert
+        assertFalse(result.successful());
+        assertEquals(null, result.transactionId());
+
+        verify(eventRepository, times(1))
+                .isSoldOut("EVENT-002");
+
+        verifyNoInteractions(
+                paymentGateway,
+                notificationService
+        );
+
+        verifyNoMoreInteractions(eventRepository);
+    }
 }
