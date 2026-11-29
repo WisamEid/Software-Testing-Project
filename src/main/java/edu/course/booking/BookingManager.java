@@ -39,10 +39,15 @@ public class BookingManager {
         String transactionId =
                 paymentGateway.processPayment(totalAmountInCents);
 
-        // Save the booking.
+        // Reject the booking if payment did not return a valid transaction ID.
+        if (transactionId == null || transactionId.isBlank()) {
+            return new BookingResult(false, null);
+        }
+
+        // Save the booking only after successful payment.
         eventRepository.saveBooking(request);
 
-        // Send booking confirmation.
+        // Send confirmation only after successful payment.
         notificationService.sendConfirmation(request, transactionId);
 
         return new BookingResult(true, transactionId);
