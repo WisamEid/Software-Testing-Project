@@ -18,6 +18,22 @@ public class BookingManager {
     }
 
     public BookingResult book(BookingRequest request) {
-        return new BookingResult(false, null);
+        boolean soldOut = eventRepository.isSoldOut(request.eventId());
+
+        if (soldOut) {
+            return new BookingResult(false, null);
+        }
+
+        long totalAmountInCents =
+                request.ticketQuantity() * request.pricePerTicketInCents();
+
+        String transactionId =
+                paymentGateway.processPayment(totalAmountInCents);
+
+        eventRepository.saveBooking(request);
+
+        notificationService.sendConfirmation(request, transactionId);
+
+        return new BookingResult(true, transactionId);
     }
 }
