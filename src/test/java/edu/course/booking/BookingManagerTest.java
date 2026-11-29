@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -153,5 +155,46 @@ class BookingManagerTest {
         );
 
         verifyNoMoreInteractions(eventRepository);
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   "})
+    void shouldRejectBookingWhenPaymentFails(String transactionId) {
+        // Arrange
+        BookingRequest request = new BookingRequest(
+                "CUST-003",
+                "EVENT-003",
+                2,
+                5000
+        );
+
+        long expectedTotal = 10000;
+
+        when(eventRepository.isSoldOut("EVENT-003"))
+                .thenReturn(false);
+
+        when(paymentGateway.processPayment(expectedTotal))
+                .thenReturn(transactionId);
+
+        // Act
+        BookingResult result = bookingManager.book(request);
+
+        // Assert
+        assertFalse(result.successful());
+        assertEquals(null, result.transactionId());
+
+        verify(eventRepository, times(1))
+                .isSoldOut("EVENT-003");
+
+        verify(paymentGateway, times(1))
+                .processPayment(expectedTotal);
+
+        verifyNoInteractions(notificationService);
+
+        verifyNoMoreInteractions(
+                paymentGateway,
+                eventRepository
+        );
     }
 }
