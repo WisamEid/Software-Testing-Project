@@ -1,59 +1,87 @@
-# Software Testing Semester Project Starter
+# Software Testing Semester Project – Ticket Booking System
 
-This repository contains the setup and templates for the semester Ticket Booking System project. It provides configuration and guidance only. It does **not** provide solutions to the assessed requirements.
+This repository contains the team's implementation and tests for Milestone 1 of the Software Testing semester project.
 
-## Quick start
+## Requirements
 
-### Requirements
+- Windows 11 (64-bit)
+- Java JDK 17 or later
+- Apache Maven 3.9 or later
+- Git for Windows
 
-- Java 17 or later
-- Maven 3.9 or later
-- Git
+## Verify the Development Environment
 
-Check your installation:
+Open **Windows Command Prompt (CMD)** and run:
 
-```bash
+```cmd
 java -version
 mvn -version
 git --version
 ```
 
-Run all tests:
+Verify that Java 17 or later and Maven 3.9 or later are available.
 
-```bash
+## Build and Run Tests
+
+From the repository root directory, execute:
+
+```cmd
 mvn clean test
 ```
 
-Generate the optional JaCoCo report:
+This command cleans previous build output, compiles the production and test source files, and executes the automated tests.
 
-```bash
+A successful execution ends with:
+
+```text
+BUILD SUCCESS
+```
+
+## Generate the JaCoCo Coverage Report
+
+The JaCoCo report is generated during the configured Maven test lifecycle. It is also possible to run:
+
+```cmd
 mvn clean test jacoco:report
 ```
 
-The HTML report will be available at `target/site/jacoco/index.html`.
+Open the generated HTML report at:
 
-## Where to work
+```text
+target\site\jacoco\index.html
+```
 
-- Production code: `src/main/java/edu/course/booking/`
-- Test code: `src/test/java/edu/course/booking/`
-- Report and submission templates: `docs/templates/`
-- Student guides: `docs/guides/`
+## Project Structure
 
-You may add small supporting classes and packages when needed. Do not add a GUI, database, REST API, or real external integrations.
+- `src/main/java/edu/course/booking/` – Booking system production code.
+- `src/test/java/edu/course/booking/` – Booking system unit tests.
+- `src/main/java/edu/course/example/` – Starter example code.
+- `src/test/java/edu/course/example/` – Starter example tests.
+- `docs/guides/` – Project guides.
+- `docs/templates/` – Report and submission templates.
 
-## Suggested workflow
+## Testing Approach
 
-1. Read `PROJECT_SPECIFICATION.md`.
-2. Add all team members to the repository.
-3. Complete `docs/templates/TEAM_CONTRIBUTION_MATRIX.md` as work progresses.
-4. For TDD work, commit the failing test, the minimum implementation, and any meaningful refactoring.
-5. Run `mvn clean test` before pushing.
-6. Complete the report, manifest, AI declaration/log, and checklist.
-7. Create the Moodle submission using the script in `scripts/` or the equivalent commands in the submission guide.
+The project uses JUnit 5 for automated tests and Mockito for dependency mocking and interaction verification.
 
-## Important
+The booking tests cover successful bookings, invalid booking requests, sold-out events, and payment failures.
 
-- Do not commit passwords, tokens, private data, or build output.
-- All group members must make meaningful commits from their own accounts.
-- AI-assisted work must be reviewed, verified, and disclosed as required by the specification.
-- The submitted commit hash must match the assessed repository state.
+The tests verify both returned results and interactions with the injected dependencies.
+
+## Development Workflow
+
+1. Review the official project requirements and relevant guides.
+2. Implement and test one required behavior at a time.
+3. Follow the Red-Green-Refactor approach where applicable.
+4. Use meaningful Git commit messages.
+5. Run `mvn clean test` before pushing changes.
+6. Keep the Team Contribution Matrix and AI Use Log accurate and updated.
+
+## Important Notes
+
+- Run build and test commands from Windows CMD.
+- Do not commit passwords, access tokens, or other credentials.
+- Do not commit generated build output such as the `target/` directory.
+- Every team member must use their own Git identity for their contributions.
+- AI-assisted work must be reviewed, independently verified, and disclosed when required by the project specification.
+- The final submitted commit hash must match the repository state included in the submission.
