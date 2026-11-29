@@ -1,16 +1,20 @@
-# AI Use Log
+\# AI Use Log
 
-Complete this log only for material AI assistance that influenced assessed code, tests, test data, models, or report analysis. Minor autocomplete, formatting, and grammar corrections do not require separate entries.
+
 
 | Date | Tool | Purpose and prompt summary | Files or sections affected | How the output was checked | Decision |
+
 |---|---|---|---|---|---|
-|  |  |  |  |  | Accepted / Modified / Rejected |
 
-## Student responsibility
+| 2026-11-29 | ChatGPT | Assistance with understanding requirements, designing test cases, reviewing implementation, and troubleshooting test and Git issues. | Booking implementation and unit-test work. | The team reviewed the code and executed `mvn clean test`. | Accepted after review and verification |
 
-For every retained output, confirm that the team:
+| 2026-11-29 | ChatGPT | Assistance with README improvement and report drafting, including testability and mocking analysis. | README.md and Milestone 1 report. | README instructions were reviewed; Maven tests were executed successfully. Report claims were checked against repository history and test output. | Reviewed and adapted by the team |
 
-- checked it against the project requirements;
-- executed and reviewed affected tests;
-- verified expected results independently; and
-- can explain and modify the submitted work.
+
+
+\## Student responsibility
+
+
+
+The team reviewed and verified retained AI-assisted output, executed the automated tests, and remains responsible for understanding and maintaining the submitted work. Git history, test results, and contribution evidence were not intentionally fabricated.
+
