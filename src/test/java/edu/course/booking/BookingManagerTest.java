@@ -4,12 +4,18 @@ package edu.course.booking;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.stream.Stream;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.when;
@@ -79,6 +85,42 @@ class BookingManagerTest {
                 paymentGateway,
                 notificationService,
                 eventRepository
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("invalidBookingRequests")
+    void shouldRejectInvalidBookingRequestsWithoutUsingDependencies(
+            BookingRequest invalidRequest
+    ) {
+        // Act
+        BookingResult result = bookingManager.book(invalidRequest);
+
+        // Assert
+        assertFalse(result.successful());
+
+        verifyNoInteractions(
+                paymentGateway,
+                notificationService,
+                eventRepository
+        );
+    }
+
+    static Stream<BookingRequest> invalidBookingRequests() {
+        return Stream.of(
+                new BookingRequest(null, "EVENT-001", 2, 5000),
+                new BookingRequest("", "EVENT-001", 2, 5000),
+                new BookingRequest("   ", "EVENT-001", 2, 5000),
+
+                new BookingRequest("CUST-001", null, 2, 5000),
+                new BookingRequest("CUST-001", "", 2, 5000),
+                new BookingRequest("CUST-001", "   ", 2, 5000),
+
+                new BookingRequest("CUST-001", "EVENT-001", 0, 5000),
+                new BookingRequest("CUST-001", "EVENT-001", 6, 5000),
+
+                new BookingRequest("CUST-001", "EVENT-001", 2, 0),
+                new BookingRequest("CUST-001", "EVENT-001", 2, -100)
         );
     }
 }
